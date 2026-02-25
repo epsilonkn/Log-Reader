@@ -5,7 +5,6 @@ from object import *
 from pathlib import Path
 from copy import deepcopy
 
-class interface:...
 
 class SessionsItem(ct.CTkFrame):
 
