@@ -43,7 +43,6 @@ class EntryItem(ct.CTkFrame):
 
     def __init__(self, 
                  master, 
-                 trigger = None,
                  entry_object : Entry = None,
                  width = 200, 
                  height = 200, 
@@ -65,6 +64,7 @@ class EntryItem(ct.CTkFrame):
 
         text = ct.CTkLabel(self, text = entry_object.get_message(), anchor="w", compound = "left", text_color= "#FFFFFF", wraplength=900)
         text.grid(row = 1, column = 0, padx = 10, sticky = "w")
+
 
 
 class Sorter:
@@ -140,6 +140,9 @@ class Sorter:
 
 
 class interface(ct.CTk):
+    """
+    Main interface of the program
+    """
 
     def __init__(self, fg_color = None, **kwargs):
         super().__init__(fg_color, **kwargs)
@@ -159,7 +162,13 @@ class interface(ct.CTk):
             self.overview()
 
 
-    def clear(self, entity = None):
+    def clear(self, entity : ct.CTkFrame | ct.CTkScrollableFrame | None = None):
+        """
+        clear recursively the window
+
+        Args:
+            entity (ct.CTkFrame | ct.CTkScrollableFrame | None, optional): Define the entity to clean, main window by default. Defaults to None.
+        """
         if not entity : entity = self
         for elt in entity.pack_slaves() + entity.grid_slaves() + entity.place_slaves():
             if isinstance(elt, (ct.CTkFrame, ct.CTkScrollableFrame)):
@@ -168,12 +177,18 @@ class interface(ct.CTk):
 
 
     def search_frame(self):
+        """
+        Create the frame that asks for a log to open
+        """
         self.clear()
         self.bt = ct.CTkButton(self, width=200, height=100, text="ouvrir un fichier", command=self.choose_log)
         self.bt.place(x = 500, y = 350)
 
 
     def choose_log(self):
+        """
+        open a file chooser frame
+        """
         path = filedialog.askopenfilename(
             filetypes=[("Fichier de Log", "*.log")],
             title="Enregistrer sous",
@@ -185,8 +200,10 @@ class interface(ct.CTk):
             self.overview()
         
 
-
-    def overview(self):    
+    def overview(self):  
+        """
+        Create the overview frame that lists all the sessions and shows the number of infos, warns and errors
+        """  
         self.clear()
         self.title = ct.CTkLabel(self, text = f"Liste des entrées de : {self.logFileName}",
                                  font= ct.CTkFont("arial", size = 30, weight="bold"))
@@ -248,7 +265,14 @@ class interface(ct.CTk):
         self.create_dashboard()
 
     
-    def _sort_choose(self, col_type, order):
+    def _sort_choose(self, col_type : str, order : str):
+        """
+        start the sort chose by the user and update the list of sessions
+
+        Args:
+            col_type (str): type of data to sort
+            order (str): order (increasing/decreasing)
+        """
         match col_type :
 
             case "info":
@@ -268,6 +292,12 @@ class interface(ct.CTk):
 
 
     def session_detail(self, session : Session):
+        """
+        Create the frame with the details of the entries of a session
+
+        Args:
+            session (Session): session to open
+        """
         self.clear()
         top = ct.CTkFrame(self, 1100, 50)
         event_f = ct.CTkScrollableFrame(self, 1100, 700, label_text=f"{len(session.infos) + len(session.warning) + len(session.errors)} Events")
@@ -299,6 +329,9 @@ class interface(ct.CTk):
 
     
     def create_dashboard(self):
+        """
+        Create the entries's indicators frame in the overview
+        """
         types = ["infos", "warning", "errors"]
         colors = ["#00DA7F", "#FF8800", "#FF3333"]
         for i, elt in enumerate(types) :
@@ -313,7 +346,16 @@ class interface(ct.CTk):
             nb .pack(pady = 20)
 
         
-    def _get_entries_nb(self, mod):
+    def _get_entries_nb(self, mod : str) -> int:
+        """
+        Returns the number of entries depending on the type "mod" chose
+
+        Args:
+            mod (str): Type of entry to sum
+
+        Returns:
+            int: returns the number of entries ofthe type chose
+        """
         match mod:
 
             case 'infos':
@@ -326,7 +368,11 @@ class interface(ct.CTk):
 
     def list_entries(self, session_str : str, session_obj : Session):
         """
-        lists all the infos parsed in a session
+        Parse the session and add all the entries 
+
+        Args:
+            session_str (str): session in a string format as found in the log file
+            session_obj (Session): Session as an object
         """
 
         def create_entry(start, end, entry_type):
@@ -365,7 +411,14 @@ class interface(ct.CTk):
             else :
                 pointer += 1
 
-    def parse_log(self):
+
+    def parse_log(self) -> list[Session]:
+        """
+        main parser of the log file, parse all the sessions and get their init
+
+        Returns:
+            list[Session]: returns the list of all the sessions parsed
+        """
         session_list = []
         raw_log = self.open_log(self.logFilePath)
         for sessions in raw_log.split("<login>"):
@@ -382,7 +435,16 @@ class interface(ct.CTk):
 
 
 
-    def open_log(self, path):
+    def open_log(self, path : Path) -> str:
+        """
+        Opens the log chose by the user
+
+        Args:
+            path (Path): path to the log file
+
+        Returns:
+            str: return the content of the file as a string
+        """
         with open(path, 'r', encoding='utf-8') as f:
             return f.read()
         
