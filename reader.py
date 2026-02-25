@@ -7,6 +7,9 @@ from copy import deepcopy
 
 
 class SessionsItem(ct.CTkFrame):
+    """
+    Custom widget containnig a Session
+    """
 
     def __init__(self, 
                  master, 
@@ -40,6 +43,9 @@ class SessionsItem(ct.CTkFrame):
 
 
 class EntryItem(ct.CTkFrame):
+    """
+    Custom widget containeing an entry
+    """
 
     def __init__(self, 
                  master, 
@@ -68,9 +74,21 @@ class EntryItem(ct.CTkFrame):
 
 
 class Sorter:
+    """
+    Class containing the sorting methods
+    """
 
     @staticmethod
-    def sortErrorDecreasing(view : list[Session]):
+    def sortErrorDecreasing(view : list[Session]) -> list[Session]:
+        """
+        Sorts the error decreasingly
+
+        Args:
+            view (list[Session]): list of the session
+
+        Returns:
+            list[Session]: list of the sessions sorted
+        """
         for i in range(1, len(view)):
             y = i
             while y > 0 and len(view[y].errors) > len(view[y-1].errors) :
@@ -80,7 +98,16 @@ class Sorter:
 
 
     @staticmethod
-    def sortWarningDecreasing(view : list[Session]):
+    def sortWarningDecreasing(view : list[Session]) -> list[Session]:
+        """
+        Sorts the warnings decreasingly
+
+        Args:
+            view (list[Session]): list of the session
+
+        Returns:
+            list[Session]: list of the sessions sorted
+        """
         for i in range(1, len(view)):
             y = i
             while y > 0 and len(view[y].warning) > len(view[y-1].warning) :
@@ -90,7 +117,16 @@ class Sorter:
 
 
     @staticmethod
-    def sortInfoDecreasing(view : list[Session]):
+    def sortInfoDecreasing(view : list[Session]) -> list[Session]:
+        """
+        Sorts the infos decreasingly
+
+        Args:
+            view (list[Session]): list of the session
+
+        Returns:
+            list[Session]: list of the sessions sorted
+        """
         for i in range(1, len(view)):
             y = i
             while y > 0 and len(view[y].infos) > len(view[y-1].infos) :
@@ -100,7 +136,16 @@ class Sorter:
     
 
     @staticmethod
-    def sortErrorIncreasing(view : list[Session]):
+    def sortErrorIncreasing(view : list[Session]) -> list[Session]:
+        """
+        Sorts the error Increasingly
+
+        Args:
+            view (list[Session]): list of the session
+
+        Returns:
+            list[Session]: list of the sessions sorted
+        """
         for i in range(1, len(view)):
             y = i
             while y > 0 and len(view[y].errors) < len(view[y-1].errors) :
@@ -110,7 +155,16 @@ class Sorter:
     
 
     @staticmethod
-    def sortWarningIncreasing(view : list[Session]):
+    def sortWarningIncreasing(view : list[Session]) -> list[Session]:
+        """
+        Sorts the warnings Increasingly
+
+        Args:
+            view (list[Session]): list of the session
+
+        Returns:
+            list[Session]: list of the sessions sorted
+        """
         for i in range(1, len(view)):
             y = i
             while y > 0 and len(view[y].warning) < len(view[y-1].warning) :
@@ -120,7 +174,16 @@ class Sorter:
     
 
     @staticmethod
-    def sortInfoIncreasing(view : list[Session]):
+    def sortInfoIncreasing(view : list[Session]) -> list[Session]:
+        """
+        Sorts the infos Increasingly
+
+        Args:
+            view (list[Session]): list of the session
+
+        Returns:
+            list[Session]: list of the sessions sorted
+        """
         for i in range(1, len(view)):
             y = i
             while y > 0 and len(view[y].infos) < len(view[y-1].infos) :
@@ -129,7 +192,16 @@ class Sorter:
         return view
     
     @staticmethod
-    def sortByDate(view : list[Session]):
+    def sortByDate(view : list[Session]) -> list[Session]:
+        """
+        Sorts the dates Increasingly
+
+        Args:
+            view (list[Session]): list of the session
+
+        Returns:
+            list[Session]: list of the sessions sorted
+        """
         for i in range(1, len(view)):
             y = i
             while y > 0 and view[y].time_obj > view[y-1].time_obj :

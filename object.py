@@ -2,10 +2,9 @@ from datetime import datetime
 import re
 
 class Session:
-
-    mois_asctime = {
-        "Jan": 1,"Feb": 2,"Mar": 3,"Apr": 4,"May": 5,"Jun": 6,"Jul": 7,"Aug": 8,"Sep": 9,"Oct": 10,"Nov": 11,"Dec": 12
-        }
+    """
+    Session object containing the informations about the session
+    """
 
     def __init__(self, time, version):
         self.versions = version
@@ -26,22 +25,55 @@ class Session:
         self.errors : list[Entry] = []
 
     def add_info(self, time, module, function, caller, message):
+        """
+        Adds an info to the session
+
+        Args:
+            time (str): time scraped in the log file
+            module (str): module name scraped in the log file
+            function (str): function name scraped in the log file
+            caller (str): caller of the entry scraped in the log file
+            message (str): message scraped in the log file
+        """
         info = Info(time, module, function, caller, message)
         self.entries.append(info)
         self.infos.append(info)
 
     def add_warning(self, time, module, function, caller, message):
+        """
+        Adds a warning to the session
+
+        Args:
+            time (str): time scraped in the log file
+            module (str): module name scraped in the log file
+            function (str): function name scraped in the log file
+            caller (str): caller of the entry scraped in the log file
+            message (str): message scraped in the log file
+        """
         warning = Warning(time, module, function, caller, message)
         self.entries.append(warning)
         self.warning.append(warning)
 
     def add_error(self, time, module, function, caller, message):
+        """
+        Adds an error to the session
+
+        Args:
+            time (str): time scraped in the log file
+            module (str): module name scraped in the log file
+            function (str): function name scraped in the log file
+            caller (str): caller of the entry scraped in the log file
+            message (str): message scraped in the log file
+        """
         error = Error(time, module, function, caller, message)
         self.entries.append(error)
         self.errors.append(error)
 
 
 class Entry:
+    """
+    Contains the informations about an entry
+    """
 
     def __init__(self, time, module, function, caller, message):
         self.time = time
@@ -57,10 +89,19 @@ class Entry:
 
 
     def header(self):
+        """
+        Returns the heading infos of the entry
+
+        Returns:
+            str: returns the header
+        """
         return f"Entrée du {self.time} | par {self.function}, {self.module} | origine : {self.caller}"
     
 
     def get_message(self):
+        """
+        return the message of the entry
+        """
         return self.message
 
 
